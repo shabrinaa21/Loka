@@ -131,26 +131,28 @@ td select{border:2px solid var(--line);border-radius:999px;padding:6px 12px;back
 .historyitem:before{content:"";position:absolute;left:-24px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--violet)}
 @media(max-width:480px){.detailgrid{grid-template-columns:1fr}}
 
+.login-screen{min-height:100vh;display:none;align-items:center;justify-content:center;padding:24px;background:var(--bg)}body:not(.authenticated) .app{display:none}body:not(.authenticated) .login-screen{display:flex}.login-card{width:min(440px,100%);background:#fff;border:2px solid var(--line);border-radius:28px;padding:36px;box-shadow:0 24px 70px rgba(36,16,63,.1)}.login-brand{display:flex;align-items:center;gap:12px;margin-bottom:28px}.login-card h1{font-size:28px;margin:0 0 8px}.login-card p{color:var(--muted);font-size:14px}.login-card form{display:grid;gap:14px}.login-card label{font-size:13px;font-weight:700}.login-card input{display:block;width:100%;margin-top:6px;padding:13px;border:2px solid var(--line);border-radius:13px}.login-submit{width:100%;padding:14px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--pink),var(--coral));color:#fff;font-weight:800}.login-switch{text-align:center;margin-top:18px;font-size:13px;color:var(--muted)}.login-switch button{border:0;background:none;color:var(--violet);font-weight:800}.login-error{display:none;background:#fff0f0;color:#b42318;padding:10px;border-radius:10px;font-size:13px}.login-note{font-size:11px!important;line-height:1.6}.account-name{font-size:13px;font-weight:700}@media(max-width:480px){.login-card{padding:26px 22px}}
 </style>
 </head>
 <body>
+<section class="login-screen" id="loginScreen"><div class="login-card"><div class="login-brand"><div class="mark">L</div><div><b style="font-size:23px;letter-spacing:1.5px">LOKA</b><small style="display:block;color:var(--muted)">One place, every order</small></div></div><h1 id="loginTitle">Selamat datang kembali</h1><p id="loginSubtitle">Masuk untuk mengelola pesanan dan operasional tokomu.</p><div class="login-error" id="loginError" role="alert"></div><form id="authForm"><label id="nameWrap" style="display:none">Nama pemilik<input id="authName" autocomplete="name" placeholder="Nama kamu"></label><label>Email<input id="authEmail" type="email" autocomplete="username" required placeholder="nama@email.com"></label><label>Password<input id="authPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="Minimal 6 karakter"></label><label id="confirmWrap" style="display:none">Konfirmasi password<input id="authConfirm" type="password" autocomplete="new-password" minlength="6"></label><button class="login-submit" id="authSubmit" type="submit">Masuk</button></form><div class="login-switch"><span id="switchText">Belum memiliki akun?</span> <button type="button" id="authSwitch">Buat akun</button></div><p class="login-note">Mode akun lokal untuk prototipe. Akun hanya tersimpan di browser ini dan belum memiliki autentikasi server atau sinkronisasi antarperangkat.</p></div></section>
 <div class="app">
 <aside class="side">
  <div class="brand"><div class="mark">L</div><div><b>LOKA</b><small>One place, every order</small></div></div>
  <div class="navlabel">Menu utama</div>
  <nav class="nav">
-  <button class="active" data-page="dashboard"><span>🏠</span><i class="navtext">Dashboard</i></button>
-  <button data-page="orders"><span>🛍️</span><i class="navtext">Pesanan</i></button>
-  <button data-page="products"><span>📦</span><i class="navtext">Produk & Stok</i></button>
-  <button data-page="analytics"><span>📈</span><i class="navtext">Analitik</i></button>
-  <button data-page="notifications"><span>🔔</span><i class="navtext">Notifikasi</i></button>
+  <button class="active" data-page="dashboard"><span>⌂</span><i class="navtext">Dashboard</i></button>
+  <button data-page="orders"><span>▤</span><i class="navtext">Pesanan</i></button>
+  <button data-page="products"><span>□</span><i class="navtext">Produk & Stok</i></button>
+  <button data-page="analytics"><span>↗</span><i class="navtext">Analitik</i></button>
+  <button data-page="notifications"><span>○</span><i class="navtext">Notifikasi</i></button>
  </nav>
- <div class="sidefoot"><div class="user"><div class="avatar">U</div><div class="userinfo"><b style="color:white">Usaha Kamu</b><br>Owner account</div></div><div class="hint">Semua pesanan, satu tempat.</div></div>
+ <div class="sidefoot"><div class="user"><div class="avatar">L</div><div class="userinfo"><b style="color:white" id="sideOwner">Usaha Kamu</b><br>Owner account</div></div><div class="hint">Semua pesanan, satu tempat.</div></div>
 </aside>
 <main class="main">
- <div class="top"><span>Workspace / <b id="crumb">Dashboard</b></span><div class="topright"><button class="iconbtn" onclick="page('notifications')">🔔<span class="dot" id="dot"></span></button><div class="avatar">U</div></div></div>
+ <div class="top"><span>Workspace / <b id="crumb">Dashboard</b></span><div class="topright"><button class="iconbtn" onclick="page('notifications')" aria-label="Notifikasi">N<span class="dot" id="dot"></span></button><span class="account-name" id="accountName">Owner</span><button class="secondary" onclick="logout()">Keluar</button></div></div>
  <section class="page active" id="dashboard">
-  <div class="hero"><div><h1>Hai, Owner! 👋<br>Ada <b id="hw">12</b> pesanan menunggu kamu.</h1><p>One place, every order. WhatsApp, Instagram, Shopee, TikTok Shop, sampai toko offline, semuanya masuk ke satu tempat.</p><button class="cta" onclick="openOrder()">＋ Tambah pesanan</button></div><div class="floaty" aria-hidden="true"><span>🧕</span><span>👜</span><span>🎁</span><span>🌸</span></div></div>
+  <div class="hero"><div><h1>Hai, Owner!<br>Ada <b id="hw">12</b> pesanan menunggu kamu.</h1><p>One place, every order. WhatsApp, Instagram, Shopee, TikTok Shop, sampai toko offline, semuanya masuk ke satu tempat.</p><button class="cta" onclick="openOrder()">＋ Tambah pesanan</button></div></div>
   <div class="stats">
    <div class="stat"><div class="statlabel">Total Pesanan <span class="staticon">🧾</span></div><div class="value" id="total">128</div><div class="note"><strong>↑ 12%</strong> dari periode sebelumnya</div></div>
    <div class="stat"><div class="statlabel">Menunggu <span class="staticon">⏳</span></div><div class="value" id="waiting">12</div><div class="note">Perlu segera ditindaklanjuti</div></div>
